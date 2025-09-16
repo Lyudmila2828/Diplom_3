@@ -31,7 +31,5 @@ class OrderFeedPage(BasePage):
             OrderFeedPageLocators.IN_PROGRESS_ORDERS_LOCATOR,
             "Все текущие заказы готовы!",
         )
-        elements = self.driver.find_elements(
-            *(OrderFeedPageLocators.IN_PROGRESS_ORDERS_LOCATOR)
-        )
+        elements = self.find_elements(OrderFeedPageLocators.IN_PROGRESS_ORDERS_LOCATOR)
         return [element.text for element in elements]

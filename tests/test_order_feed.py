@@ -4,7 +4,7 @@ from pages.main_page import MainPage
 from pages.order_feed_page import OrderFeedPage
 
 
-@allure.feature("Раздел «Лента заказов»")
+@allure.title("Раздел «Лента заказов»")
 class TestOrderFeed:
     @allure.step(
         "при создании нового заказа счётчик «Выполнено за всё время» увеличивается"

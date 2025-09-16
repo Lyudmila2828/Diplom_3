@@ -59,3 +59,7 @@ class BasePage:
     @allure.step("Перетащить элемент в корзину")
     def drag_and_drop_element(self, source, target):
         drag_and_drop(self.driver, source, target)
+
+    @allure.step("Найти элементы")
+    def find_elements(self, locator):
+        return self.driver.find_elements(*locator)

@@ -4,7 +4,7 @@ from data import BASE_URL, FEED_URL
 from pages.main_page import MainPage
 
 
-@allure.feature("Проверка основной функциональности")
+@allure.title("Проверка основной функциональности")
 class TestBasicFunctionality:
     @allure.step("переход по клику на «Конструктор»")
     def test_click_constructor(self, login):

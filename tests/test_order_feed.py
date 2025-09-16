@@ -4,9 +4,8 @@ from pages.main_page import MainPage
 from pages.order_feed_page import OrderFeedPage
 
 
-@allure.title("Раздел «Лента заказов»")
 class TestOrderFeed:
-    @allure.step(
+    @allure.title(
         "при создании нового заказа счётчик «Выполнено за всё время» увеличивается"
     )
     def test_order_feed_total_count(self, login, driver):
@@ -29,7 +28,7 @@ class TestOrderFeed:
         order_feed_page.wait_loading_page()
         assert orders_count < order_feed_page.get_total_orders()
 
-    @allure.step(
+    @allure.title(
         "при создании нового заказа счётчик «Выполнено за сегодня» увеличивается"
     )
     def test_order_feed_today_count(self, login, driver):
@@ -52,7 +51,7 @@ class TestOrderFeed:
         order_feed_page.wait_loading_page()
         assert orders_count < order_feed_page.get_today_orders()
 
-    @allure.step("после оформления заказа его номер появляется в разделе «В работе»")
+    @allure.title("после оформления заказа его номер появляется в разделе «В работе»")
     def test_order_number_appears_in_inprogress_section(self, login, driver):
         main_page = MainPage(login)
         order_feed_page = OrderFeedPage(driver)
